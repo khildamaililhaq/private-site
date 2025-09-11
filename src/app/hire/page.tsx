@@ -18,11 +18,11 @@ export default function Hire() {
           <Container maxWidth="lg">
             <Box className={styles.pageEnter} sx={{ textAlign: 'center', mb: 6 }}>
               <Typography variant="h3" sx={{ color: 'text.primary', fontWeight: 'bold', mb: 2 }}>
-                Let's Work Together
+                Let&apos;s Work Together
               </Typography>
               <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: 600, mx: 'auto' }}>
-                I'm always interested in new opportunities and exciting projects.
-                Let's discuss how we can bring your ideas to life!
+                I&apos;m always interested in new opportunities and exciting projects.
+                Let&apos;s discuss how we can bring your ideas to life!
               </Typography>
             </Box>
 

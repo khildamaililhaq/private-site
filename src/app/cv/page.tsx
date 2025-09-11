@@ -61,7 +61,7 @@ export default function CV() {
                         2012 - 2018
                       </Typography>
                       <Typography variant="body2" sx={{ color: 'text.secondary' }}>
-                        Bachelor's Degree in Computer Science
+                        Bachelor&apos;s Degree in Computer Science
                       </Typography>
                     </Box>
                   </Box>

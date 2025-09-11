@@ -154,7 +154,7 @@ export default function Home() {
                   Contact
                 </Typography>
                 <Typography variant="body2" sx={{ color: 'text.secondary', mb: 3 }}>
-                  Interested in working together? Let's connect!
+                  Interested in working together? Let&apos;s connect!
                 </Typography>
                 <CustomButton
                   buttonType="liquid"
