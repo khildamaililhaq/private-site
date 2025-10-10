@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react';
 import { Container, Typography, Box, Card, CardContent } from '@mui/material';
 import { Build, DragIndicator, IntegrationInstructions } from '@mui/icons-material';
 import styles from './page.module.css';
@@ -9,8 +10,47 @@ import SkillTag from '../components/SkillTag';
 import ProjectCard from '../components/ProjectCard';
 import CustomButton from '../components/CustomButton';
 import AnimatedBackground from '../components/AnimatedBackground';
+import { PortfolioData, Profile, Skill, Project } from '../types';
 
 export default function Home() {
+  const [portfolioData, setPortfolioData] = useState<PortfolioData | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetchPortfolioData();
+    document.title = "Khilda Maililhaq - Home";
+  }, []);
+
+  const fetchPortfolioData = async () => {
+    try {
+      const response = await fetch('/api/portfolio');
+      const result = await response.json();
+
+      if (result.success) {
+        setPortfolioData(result.data);
+      }
+    } catch (error) {
+      console.error('Error fetching portfolio data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (loading || !portfolioData) {
+    return (
+      <>
+        <Header activeTab="home" />
+        <AnimatedBackground variant="default">
+          <Container maxWidth="lg" sx={{ py: 4, textAlign: 'center' }}>
+            <Typography>Loading...</Typography>
+          </Container>
+        </AnimatedBackground>
+        <Footer />
+      </>
+    );
+  }
+
+  const { profile, skills, projects } = portfolioData;
   return (
     <>
       <Header activeTab="home" />
@@ -48,8 +88,7 @@ export default function Home() {
                   About
                 </Typography>
                 <Typography variant="body1" sx={{ color: 'text.secondary', lineHeight: 1.6 }}>
-                  As an experienced Full-Stack Developer, I specialize in Ruby on Rails and React Js, with a passion for building scalable web applications.
-                  I love creating user-friendly interfaces and solving complex problems through clean, efficient code.
+                  {profile.about}
                 </Typography>
               </Box>
 
@@ -78,13 +117,10 @@ export default function Home() {
                   Skills & Technologies
                 </Typography>
                 <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-                  {[
-                    'Ruby on Rails', 'React Js', 'JavaScript', 'TypeScript', 'PostgreSQL',
-                    'Node.js', 'Git', 'Docker', 'AWS', 'REST APIs', 'GraphQL'
-                  ].map((skill, index) => (
-                    <Box key={skill} sx={{ animationDelay: `${index * 0.1}s` }}>
+                  {skills.map((skill, index) => (
+                    <Box key={skill.id} sx={{ animationDelay: `${index * 0.1}s` }}>
                       <SkillTag
-                        skill={skill}
+                        skill={skill.name}
                         variant="magnetic"
                       />
                     </Box>
@@ -110,20 +146,15 @@ export default function Home() {
                   Pinned Projects
                 </Typography>
                 <Box sx={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(400px, 1fr))', gap: 3 }}>
-                  <Box sx={{ animationDelay: '0.2s' }}>
-                    <ProjectCard
-                      title="E-Commerce Platform"
-                      description="A full-stack e-commerce solution with payment integration and admin dashboard built with Ruby on Rails and React Js."
-                      technologies={['Ruby', 'JavaScript', 'PostgreSQL', 'Stripe']}
-                    />
-                  </Box>
-                  <Box sx={{ animationDelay: '0.4s' }}>
-                    <ProjectCard
-                      title="Task Management App"
-                      description="A collaborative task management tool with real-time updates and team features using React Js and Node.js."
-                      technologies={['JavaScript', 'Node.js', 'Socket.io', 'MongoDB']}
-                    />
-                  </Box>
+                  {projects.filter(project => project.featured).slice(0, 2).map((project, index) => (
+                    <Box key={project.id} sx={{ animationDelay: `${(index + 1) * 0.2}s` }}>
+                      <ProjectCard
+                        title={project.title}
+                        description={project.description}
+                        technologies={project.technologies}
+                      />
+                    </Box>
+                  ))}
                 </Box>
               </Box>
             </Box>

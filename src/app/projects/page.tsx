@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react';
 import { Container, Typography, Box, Card, CardContent, Button } from '@mui/material';
 import { Code, Launch } from '@mui/icons-material';
 import styles from '../page.module.css';
@@ -9,6 +10,9 @@ import ProjectCard from '../../components/ProjectCard';
 import AnimatedBackground from '../../components/AnimatedBackground';
 
 export default function Projects() {
+  useEffect(() => {
+    document.title = "Khilda Maililhaq - Projects";
+  }, []);
   const projects = [
     {
       title: 'E-Commerce Platform',

@@ -17,6 +17,7 @@ export default function RootLayout({
       <head>
         {/* Preload Lottie animation for faster loading */}
         <link rel="preload" href="/rocket.json" as="fetch" crossOrigin="anonymous" />
+        <link rel="icon" href="/favicon.ico" />
       </head>
       <body>
         <ThemeProvider theme={theme}>

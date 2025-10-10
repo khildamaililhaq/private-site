@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect, useState } from 'react';
 import { Container, Typography, Box, Card, CardContent, TextField } from '@mui/material';
 import { Email, Phone, LocationOn, Send } from '@mui/icons-material';
 import styles from '../page.module.css';
@@ -7,8 +8,43 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import CustomButton from '../../components/CustomButton';
 import AnimatedBackground from '../../components/AnimatedBackground';
+import { Contact, Profile } from '../../types';
 
 export default function Hire() {
+  const [contact, setContact] = useState<Contact | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    document.title = "Khilda Maililhaq - Hire";
+  }, []);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const [contactRes, profileRes] = await Promise.all([
+          fetch('/api/portfolio/contact'),
+          fetch('/api/portfolio/profile')
+        ]);
+
+        if (contactRes.ok) {
+          const contactData = await contactRes.json();
+          setContact(contactData.data);
+        }
+
+        if (profileRes.ok) {
+          const profileData = await profileRes.json();
+          setProfile(profileData.data);
+        }
+      } catch (error) {
+        console.error('Error fetching data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, []);
   return (
     <>
       <Header activeTab="hire" />
@@ -42,7 +78,7 @@ export default function Hire() {
                           Email
                         </Typography>
                         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                          khilda@example.com
+                          {loading ? 'Loading...' : contact?.email || 'Not available'}
                         </Typography>
                       </Box>
                     </Box>
@@ -54,7 +90,7 @@ export default function Hire() {
                           Phone
                         </Typography>
                         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                          +62 xxx xxxx xxxx
+                          {loading ? 'Loading...' : contact?.whatsapp || 'Not available'}
                         </Typography>
                       </Box>
                     </Box>
@@ -66,7 +102,7 @@ export default function Hire() {
                           Location
                         </Typography>
                         <Typography variant="body1" sx={{ color: 'text.secondary' }}>
-                          Indonesia
+                          {loading ? 'Loading...' : profile?.location || 'Not available'}
                         </Typography>
                       </Box>
                     </Box>

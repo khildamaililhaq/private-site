@@ -1,20 +1,40 @@
 'use client'
 
+import { useState, useEffect } from 'react';
 import { Container, Typography, Box } from '@mui/material';
 import { Home, Work, Description, BusinessCenter, Handshake } from '@mui/icons-material';
 import styles from '../app/page.module.css';
+import { Profile } from '../types';
 
 interface HeaderProps {
   activeTab?: 'home' | 'projects' | 'cv' | 'hire';
 }
 
 export default function Header({ activeTab = 'home' }: HeaderProps) {
+  const [profile, setProfile] = useState<Profile | null>(null);
+
+  useEffect(() => {
+    fetchProfile();
+  }, []);
+
+  const fetchProfile = async () => {
+    try {
+      const response = await fetch('/api/portfolio/profile');
+      const result = await response.json();
+
+      if (result.success) {
+        setProfile(result.data);
+      }
+    } catch (error) {
+      console.error('Error fetching profile:', error);
+    }
+  };
   return (
     <Box className={styles.cheerfulPattern} sx={{
       position: 'sticky',
       top: 0,
       zIndex: 1000,
-      background: 'linear-gradient(135deg, rgba(255, 235, 170, 0.7) 0%, rgba(250, 176, 160, 0.7) 50%, rgba(162, 155, 254, 0.7) 100%)',
+      background: '#e3f2fd',
       borderBottom: '2px solid rgba(255, 105, 180, 0.3)',
       backdropFilter: 'blur(12px)',
       boxShadow: '0 4px 20px rgba(255, 105, 180, 0.1)',
@@ -72,8 +92,8 @@ export default function Header({ activeTab = 'home' }: HeaderProps) {
               }
             }}>
               <img
-                src="/profile.jpg"
-                alt="Khilda Maililhaq"
+                src={profile?.photoUrl || "/profile.jpg"}
+                alt={profile?.name || "Profile"}
                 style={{
                   width: '100%',
                   height: '100%',
@@ -89,7 +109,7 @@ export default function Header({ activeTab = 'home' }: HeaderProps) {
                 fontSize: '1.25rem'
               }}
             >
-              Khilda Maililhaq
+              {profile?.name || "Loading..."}
             </Typography>
           </Box>
 
@@ -129,7 +149,7 @@ export default function Header({ activeTab = 'home' }: HeaderProps) {
                     width: '100%',
                     height: '100%',
                     background: 'linear-gradient(90deg, transparent, rgba(255, 105, 180, 0.2), transparent)',
-                    transition: 'left 0.5s ease',
+                    transition: 'left 0.5s',
                   },
                   '&:hover::before': {
                     left: '100%'

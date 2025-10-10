@@ -1,0 +1,166 @@
+{
+  "profile": {
+    "id": "profile-1",
+    "name": "Khilda Maililhaq",
+    "title": "Full-Stack Developer",
+    "photoUrl": "/profile.jpg",
+    "about": "As an experienced Full-Stack Developer, I specialize in Ruby on Rails and React Js, with a passion for building scalable web applications. I love creating user-friendly interfaces and solving complex problems through clean, efficient code.",
+    "location": "Indonesia",
+    "email": "khilda@example.com"
+  },
+  "contact": {
+    "id": "contact-1",
+    "linkedin": "https://linkedin.com/in/khildamaililhaq",
+    "github": "https://github.com/khildamaililhaq",
+    "facebook": "https://facebook.com/khildamaililhaq",
+    "instagram": "https://instagram.com/khildamaililhaq",
+    "whatsapp": "+6281234567890",
+    "email": "khilda@example.com"
+  },
+  "skills": [
+    {
+      "id": "skill-1",
+      "name": "Ruby on Rails",
+      "category": "Backend",
+      "level": "Expert"
+    },
+    {
+      "id": "skill-2",
+      "name": "React Js",
+      "category": "Frontend",
+      "level": "Advanced"
+    },
+    {
+      "id": "skill-3",
+      "name": "JavaScript",
+      "category": "Programming",
+      "level": "Advanced"
+    },
+    {
+      "id": "skill-4",
+      "name": "TypeScript",
+      "category": "Programming",
+      "level": "Intermediate"
+    },
+    {
+      "id": "skill-5",
+      "name": "PostgreSQL",
+      "category": "Database",
+      "level": "Advanced"
+    },
+    {
+      "id": "skill-6",
+      "name": "Node.js",
+      "category": "Backend",
+      "level": "Intermediate"
+    },
+    {
+      "id": "skill-7",
+      "name": "Git",
+      "category": "Tools",
+      "level": "Advanced"
+    },
+    {
+      "id": "skill-8",
+      "name": "Docker",
+      "category": "DevOps",
+      "level": "Intermediate"
+    }
+  ],
+  "education": [
+    {
+      "id": "edu-1",
+      "institution": "Telkom University",
+      "degree": "Bachelor's Degree",
+      "field": "Computer Science",
+      "startDate": "2012-09-01",
+      "endDate": "2018-06-30",
+      "description": "Focused on software engineering, algorithms, and web development",
+      "location": "Bandung, Indonesia"
+    },
+    {
+      "id": "edu-2",
+      "institution": "SMAN 1 Tegal",
+      "degree": "High School Diploma",
+      "field": "Science",
+      "startDate": "2009-07-01",
+      "endDate": "2012-06-30",
+      "location": "Tegal, Indonesia"
+    }
+  ],
+  "experiences": [
+    {
+      "id": "exp-1",
+      "company": "Ekacita Citramadyapada",
+      "position": "Senior Full-Stack Developer",
+      "startDate": "2021-11-01",
+      "description": "Leading development of enterprise web applications using Ruby on Rails and React. Mentoring junior developers and implementing best practices.",
+      "technologies": ["Ruby on Rails", "React", "PostgreSQL", "AWS", "Docker"],
+      "location": "Jakarta, Indonesia"
+    },
+    {
+      "id": "exp-2",
+      "company": "Doterb Solution",
+      "position": "Full-Stack Developer",
+      "startDate": "2020-03-01",
+      "endDate": "2021-11-01",
+      "description": "Developed and maintained multiple client projects using modern web technologies. Collaborated with design teams to implement responsive user interfaces.",
+      "technologies": ["JavaScript", "Node.js", "React", "MongoDB", "Express"],
+      "location": "Jakarta, Indonesia"
+    },
+    {
+      "id": "exp-3",
+      "company": "Rapitama Intetech Buana",
+      "position": "Software Developer",
+      "startDate": "2018-08-01",
+      "endDate": "2019-11-01",
+      "description": "Built web applications and APIs using PHP and JavaScript. Worked on e-commerce platforms and internal management systems.",
+      "technologies": ["PHP", "JavaScript", "MySQL", "HTML/CSS"],
+      "location": "Jakarta, Indonesia"
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-1",
+      "title": "E-Commerce Platform",
+      "description": "A full-stack e-commerce solution with payment integration and admin dashboard",
+      "longDescription": "Built a comprehensive e-commerce platform with user authentication, product management, shopping cart, payment processing, and admin dashboard. Features include real-time inventory management, order tracking, and analytics.",
+      "type": "commercial",
+      "technologies": ["Ruby on Rails", "React", "PostgreSQL", "Stripe", "AWS"],
+      "githubUrl": "https://github.com/khildamaililhaq/ecommerce-platform",
+      "liveUrl": "https://example-ecommerce.com",
+      "imageUrl": "/projects/ecommerce.jpg",
+      "featured": true,
+      "startDate": "2022-01-01",
+      "endDate": "2022-06-01"
+    },
+    {
+      "id": "proj-2",
+      "title": "Task Management App",
+      "description": "A collaborative task management tool with real-time updates and team features",
+      "longDescription": "Developed a modern task management application with real-time collaboration features, drag-and-drop interface, and team management capabilities.",
+      "type": "personal",
+      "technologies": ["React", "Node.js", "Socket.io", "MongoDB", "Material-UI"],
+      "githubUrl": "https://github.com/khildamaililhaq/task-manager",
+      "liveUrl": "https://taskmanager-demo.com",
+      "imageUrl": "/projects/taskmanager.jpg",
+      "featured": true,
+      "startDate": "2021-08-01",
+      "endDate": "2021-12-01"
+    },
+    {
+      "id": "proj-3",
+      "title": "Weather Dashboard",
+      "description": "A responsive weather dashboard with location-based forecasts",
+      "longDescription": "Created a beautiful weather dashboard that displays current weather conditions and forecasts for multiple locations with an intuitive interface.",
+      "type": "hobby",
+      "technologies": ["JavaScript", "HTML/CSS", "OpenWeather API"],
+      "githubUrl": "https://github.com/khildamaililhaq/weather-dashboard",
+      "liveUrl": "https://weather-dashboard-demo.com",
+      "imageUrl": "/projects/weather.jpg",
+      "featured": false,
+      "startDate": "2020-05-01",
+      "endDate": "2020-06-01"
+    }
+  ]
+}

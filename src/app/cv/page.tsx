@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react';
 import { Container, Typography, Box, Card, CardContent } from '@mui/material';
 import { School, Work } from '@mui/icons-material';
 import styles from '../page.module.css';
@@ -9,6 +10,9 @@ import SkillTag from '../../components/SkillTag';
 import AnimatedBackground from '../../components/AnimatedBackground';
 
 export default function CV() {
+  useEffect(() => {
+    document.title = "Khilda Maililhaq - CV";
+  }, []);
   return (
     <>
       <Header activeTab="cv" />
