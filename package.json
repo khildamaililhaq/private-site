@@ -22,7 +22,7 @@
     "eslint": "9.34.0",
     "eslint-config-next": "15.5.2",
     "lottie-react": "^2.4.1",
-    "next": "15.5.2",
+    "next": "15.5.9",
     "react": "19.1.1",
     "react-dom": "19.1.1",
     "typescript": "5.9.2"
